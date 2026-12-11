@@ -70,6 +70,7 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:700;letter-spacing:-.02em;ma
 .tag{display:inline-block;margin-left:.6rem;padding:.05rem .6rem;font-size:.8rem;font-weight:700;color:var(--blue);border:1px solid var(--blue);border-radius:99px;vertical-align:middle}
 .btn{display:inline-block;background:var(--blue);color:var(--on-blue);border:0;padding:.75rem 1.4rem;font:700 1rem Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer;border-radius:2px}
 .btn:hover{background:var(--blue-deep)}
+.btn:disabled{opacity:.6;cursor:default}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .btn.ghost:hover{background:var(--tint)}
 @media (max-width:620px){.dates li{grid-template-columns:5.5rem 1fr;gap:.8rem}.dates li .btn{grid-column:1/-1;justify-self:start}.d b{font-size:2.1rem}.d{flex-direction:column;gap:0}}
@@ -259,7 +260,7 @@ footer p{margin:0;color:var(--muted)}
       slides[i].classList.add('on');
     },5500);
   }
-  var TO='lpz.industries@icloud.com';
+  var ENDPOINT='https://formsubmit.co/ajax/lpz.industries@icloud.com';
   var f=document.getElementById('f'),msg=document.getElementById('msg');
   f.addEventListener('submit',function(e){
     e.preventDefault();
@@ -267,10 +268,28 @@ footer p{margin:0;color:var(--muted)}
     if(!d.get('name').trim()||!/^\S+@\S+\.\S+$/.test(d.get('mail'))||!d.get('ok')){
       msg.textContent='Bitte Name und gültige E-Mail-Adresse angeben und dem Hinweis zustimmen.';return;
     }
-    var body='Name: '+d.get('name')+'\nE-Mail: '+d.get('mail')+'\n\nIch habe den Unkostenbeitrag bezahlt.';
-    var url='mailto:'+TO+'?subject='+encodeURIComponent('Videoaufnahme Weihnachtsspiel – Anmeldung')+'&body='+encodeURIComponent(body);
-    msg.textContent='Ihr E-Mail-Programm öffnet sich. Bitte dort auf «Senden» klicken.';
-    window.location.href=url;
+    var btn=f.querySelector('button[type=submit]');
+    btn.disabled=true;
+    msg.textContent='Wird gesendet …';
+    fetch(ENDPOINT,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        name:d.get('name'),
+        email:d.get('mail'),
+        message:'Ich habe den Unkostenbeitrag bezahlt.',
+        _subject:'Videoaufnahme Weihnachtsspiel – Anmeldung',
+        _captcha:'false'
+      })
+    }).then(function(r){
+      if(!r.ok)throw new Error('send failed');
+      f.reset();
+      msg.textContent='Vielen Dank! Ihre Anmeldung ist eingegangen.';
+    }).catch(function(){
+      msg.textContent='Das Senden hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal.';
+    }).then(function(){
+      btn.disabled=false;
+    });
   });
 })();
 (function(){
