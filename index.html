@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Weihnachtsspiel – Schauspielhaus Albisrieden</title>
-<meta name="claude:search" content="Produktionsseite des fiktiven Theaters Schauspielhaus Albisrieden für das Weihnachtsspiel: Bildergalerie, Infos, Spieldaten, Besetzung und ein Anmeldeformular für Videoaufnahmen. Helle Variante in Weiss mit schwarzer Schrift und blauen Akzenten.">
+<meta name="kkneun:search" content="Produktionsseite Weihnachtsspiels KK9">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -55,6 +55,10 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:700;letter-spacing:-.02em;ma
 .facts dd{margin:0}
 .facts .gap{grid-column:1/-1;height:.4rem}
 
+/* Links im Text */
+.facts a,.video .text a{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
+.facts a:hover,.video .text a:hover{color:var(--blue)}
+
 /* Spielplan */
 .dates{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .dates li{display:grid;grid-template-columns:7.5rem 1fr auto;gap:1.5rem;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line)}
@@ -75,6 +79,7 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:700;letter-spacing:-.02em;ma
 .cast div{padding:.9rem 0;border-bottom:1px solid var(--line)}
 .cast dt{font-weight:700}
 .cast dd{margin:0;color:var(--muted)}
+.thanks{margin:1.4rem 0 0;color:var(--muted)}
 .fold{position:relative;overflow:hidden;transition:max-height .8s ease}
 .fold::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7rem;background:linear-gradient(to bottom,rgba(255,255,255,0),var(--bg));pointer-events:none;transition:opacity .5s ease}
 .fold.open::after{opacity:0}
@@ -92,7 +97,8 @@ input,select,textarea{font:inherit;font-weight:400;color:var(--ink);background:#
 .check input{width:auto;margin-top:.3rem}
 #msg{margin:0;font-size:.95rem;color:var(--muted);min-height:1.4em}
 .video .text p{margin:0 0 1rem;max-width:60ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-  
+.video .qr{display:block;width:200px;max-width:100%;height:auto;margin-top:1.2rem}
+
 /* Fuss */
 footer{margin-top:5.5rem;border-top:4px solid var(--blue);padding:2.5rem 0 3rem;font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:2rem 4rem;justify-content:space-between}
@@ -153,7 +159,7 @@ footer p{margin:0;color:var(--muted)}
       <div class="gap"></div>
       <dt>Dauer</dt><dd>ca. 1 Stunde, keine Pause</dd>
       <dt>Sprache</dt><dd>Schweizerdeutsch mit deutscher Übertitelung</dd>
-      <dt>Weitere Informationen</dt><dd>Anschliessender Apéro vom Healthy-Food-Atelier</dd>
+      <dt>Weitere Informationen</dt><dd>Anschliessender Apéro vom <a href="https://www.healthy-food-atelier.ch/" target="_blank" rel="noopener">Healthy-Food-Atelier</a></dd>
     </dl>
   </section>
 
@@ -171,12 +177,13 @@ footer p{margin:0;color:var(--muted)}
       <div><dt>Regie & Leitung</dt><dd>Silvana Serra</dd></div>
       <div><dt>Stück & Bühnenmeister</dt><dd>Leandro Zehnder</dd></div>
       <div><dt>Musik & Lieder</dt><dd>Pamela Schefer</dd></div>
-      <div><dt>Bühne & Requisiten</dt><dd>Christian Del Ponte</dd></div>
+      <div><dt>Bühne & Requisiten</dt><dd>Christian Del Conte</dd></div>
       <div><dt>Ton & Technik</dt><dd>Matthew Jordan Mollet</dd></div>
       <div><dt>Kostüme</dt><dd>Silvana Serra & Sabine Kürbis</dd></div>
       <div><dt>Foto- & Filmaufnahmen</dt><dd>Luca De Marco</dd></div>
-      <div><dt>Verpflegung</dt><dd>Daniela Del Ponte</dd></div>
+      <div><dt>Verpflegung</dt><dd>Daniela Del Conte</dd></div>
     </dl>
+    <p class="thanks">Ausserdem danken wir der Neuen Kirche Albisrieden für die Gastfreundschaft sowie allen Helferinnen und Helfern hinter den Kulissen.</p>
   </section>
 
   <section id="besetzung" aria-labelledby="bs">
@@ -208,6 +215,7 @@ footer p{margin:0;color:var(--muted)}
       <div><dt>Feuerwehrfrauen</dt><dd>Eleonora, Celestina</dd></div>
       <div><dt>Max Faul</dt><dd>Giulia</dd></div>
       <div><dt>Frederike Dürrenglanz</dt><dd>Mena</dd></div>
+      <div><dt>Chor</dt><dd>Frederik & Valerie</dd></div>
     </dl>
     </div>
     <div class="fold-more"><button type="button" class="btn ghost" id="castbtn" aria-expanded="false" aria-controls="castfold" hidden>Mehr</button></div>
@@ -216,7 +224,8 @@ footer p{margin:0;color:var(--muted)}
   <section id="video" class="video" aria-labelledby="vh">
     <h2 id="vh">Videoaufnahme</h2>
     <div class="text">
-      <p>Die Hauptaufführung wird von uns professionell auf Video aufgenommen. Diese Aufnahme möchten wir den Angehörigen gerne zur Verfügung stellen. Dazu erheben wir einen Unkostenbeitrag von 10 Franken, der vollumfänglich an das Kinderspital Zürich gespendet wird. Falls Sie die Aufnahme möchten, bitten wir die das Formular auszufüllen und den Beitrag zu bezahlen. Sobald das Video fertig geschnitten wurde, erhalten Sie dann einen Download Link per E-Mail.</p>
+      <p>Die Hauptaufführung wird von uns professionell auf Video aufgenommen. Diese Aufnahme möchten wir den Angehörigen gerne zur Verfügung stellen. Dazu erheben wir einen Unkostenbeitrag von 10 Franken, der vollumfänglich an das <a href="https://www.kispi.uzh.ch/spenden/ueber-uns" target="_blank" rel="noopener">Kinderspital Zürich</a> gespendet wird. Falls Sie die Aufnahme möchten, bitten wir die das Formular auszufüllen und den Beitrag zu bezahlen. Sobald das Video fertig geschnitten wurde, erhalten Sie dann einen Download Link per E-Mail.</p>
+      <img class="qr" src="qrcode.png" alt="QR-Code zur Bezahlung des Unkostenbeitrags">
     </div>
     <div>
       <form id="f" novalidate>
@@ -257,7 +266,7 @@ footer p{margin:0;color:var(--muted)}
     if(!d.get('name').trim()||!/^\S+@\S+\.\S+$/.test(d.get('mail'))||!d.get('ok')){
       msg.textContent='Bitte Name und gültige E-Mail-Adresse angeben und dem Hinweis zustimmen.';return;
     }
-    var body='Name: '+d.get('name')+'\nE-Mail: '+d.get('mail')+'\nVorstellung: '+d.get('termin')+'\n\nIch habe den Unkostenbeitrag bezahlt.';
+    var body='Name: '+d.get('name')+'\nE-Mail: '+d.get('mail')+'\n\nIch habe den Unkostenbeitrag bezahlt.';
     var url='mailto:'+TO+'?subject='+encodeURIComponent('Videoaufnahme Weihnachtsspiel – Anmeldung')+'&body='+encodeURIComponent(body);
     msg.textContent='Ihr E-Mail-Programm öffnet sich. Bitte dort auf «Senden» klicken.';
     window.location.href=url;
